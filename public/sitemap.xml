@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://noorschool.uz/</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/?lang=ar"/>
+    <changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://noorschool.uz/haqida</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/haqida?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/haqida?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/haqida?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/haqida?lang=ar"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorschool.uz/talim</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/talim?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/talim?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/talim?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/talim?lang=ar"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorschool.uz/ustozlar</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/ustozlar?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/ustozlar?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/ustozlar?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/ustozlar?lang=ar"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorschool.uz/hayot</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/hayot?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/hayot?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/hayot?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/hayot?lang=ar"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorschool.uz/natijalar</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/natijalar?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/natijalar?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/natijalar?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/natijalar?lang=ar"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorschool.uz/qabul</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/qabul?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/qabul?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/qabul?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/qabul?lang=ar"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorschool.uz/galereya</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/galereya?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/galereya?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/galereya?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/galereya?lang=ar"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorschool.uz/yangiliklar</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/yangiliklar?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/yangiliklar?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/yangiliklar?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/yangiliklar?lang=ar"/>
+    <changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://noorschool.uz/aloqa</loc>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://noorschool.uz/aloqa?lang=uz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noorschool.uz/aloqa?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://noorschool.uz/aloqa?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://noorschool.uz/aloqa?lang=ar"/>
+    <changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>
