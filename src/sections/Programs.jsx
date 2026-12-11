@@ -33,24 +33,22 @@ export default function Programs() {
         },
       })
       tl.to(tr, { x: () => -dist(), ease: 'none' }, 0).to('.hz-progress i', { scaleX: 1, ease: 'none' }, 0)
-      gsap.utils
-        .toArray('.prog .media')
-        .forEach((m) =>
-          gsap.fromTo(
-            m,
-            { scale: 1.2 },
-            {
-              scale: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: ref.current,
-                start: 'top top',
-                end: () => '+=' + dist(),
-                scrub: true,
-              },
+      gsap.utils.toArray('.prog .media').forEach((m) =>
+        gsap.fromTo(
+          m,
+          { scale: 1.2 },
+          {
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: ref.current,
+              start: 'top top',
+              end: () => '+=' + dist(),
+              scrub: true,
             },
-          ),
-        )
+          },
+        ),
+      )
     },
     { scope: ref, dependencies: [free], revertOnUpdate: true },
   )

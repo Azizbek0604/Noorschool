@@ -1,102 +1,64 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import Media from './Media'
-import { lockScroll } from '../lib/lenis'
 import { useL } from '../i18n'
 
-/** ids — ko'rsatiladigan ustozlar tartib raqamlari */
-export function TeacherGrid({ ids, onOpen }) {
+/** Ustoz sahifasi manzili */
+export const teacherPath = (i) => `/ustozlar/${i}`
+
+/**
+ * Ustozlar kartalari: rasm ustida ism, fan va "Batafsil →". Karta ustozning alohida sahifasini ochadi.
+ *
+ *   <TeacherGrid ids={[0, 1, 2, 3]} />
+ *
+ * ids — ko'rsatiladigan ustozlar tartib raqamlari (bo'lmasa — hammasi)
+ */
+export function TeacherGrid({ ids }) {
+  const { L } = useL()
+  const list = ids ?? L.teach.map((_, i) => i)
+  return (
+    <div className="tchs">
+      {list.map((i) => {
+        const t = L.teach[i]
+        return (
+          <Link className="tch" key={i} to={teacherPath(i)}>
+            <Media slot={`t${i}`} hint={t.n} nolabel />
+            <span className="tch-cap">
+              <b>{t.n}</b>
+              {t.s && <span>{t.s}</span>}
+              <em>
+                {L.teachers.more} <span aria-hidden="true">→</span>
+              </em>
+            </span>
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
+
+/**
+ * Maktab ma'muriyati: rasm, ism va lavozim. Kartalar bosilmaydi.
+ *
+ *   <AdminGrid />   — ro'yxat locales/*.js dagi L.admin dan olinadi: { n, r, slot }
+ *   null — hali to'ldirilmagan katak (kompyuterda joyi saqlanadi, telefonda yashiriladi)
+ */
+export function AdminGrid() {
   const { L } = useL()
   return (
-    <motion.div className="tchs" layout>
-      <AnimatePresence mode="popLayout">
-        {ids.map((i) => {
-          const t = L.teach[i]
-          return (
-            <motion.button
-              layout
-              key={i}
-              className="tch"
-              type="button"
-              onClick={() => onOpen(i)}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-            >
-              <Media slot={`t${i}`} hint={t.n} nolabel />
-              <b>{t.n}</b>
-              <span>{t.s}</span>
-            </motion.button>
-          )
-        })}
-      </AnimatePresence>
-    </motion.div>
-  )
-}
-
-export function TeacherModal({ index, onClose }) {
-  const { t: tr, L } = useL()
-  const t = index == null ? null : L.teach[index]
-  useEffect(() => {
-    lockScroll(!!t)
-    const k = (e) => e.key === 'Escape' && onClose()
-    addEventListener('keydown', k)
-    return () => {
-      removeEventListener('keydown', k)
-      lockScroll(false)
-    }
-  }, [t, onClose])
-  return (
-    <AnimatePresence>
-      {t && (
-        <motion.div
-          className="modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="mName"
-          onClick={(e) => e.target === e.currentTarget && onClose()}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          <motion.div
-            className="card"
-            initial={{ y: 60, scale: 0.96, opacity: 0 }}
-            animate={{ y: 0, scale: 1, opacity: 1 }}
-            exit={{ y: 40, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-          >
-            <Media slot={`t${index}`} hint={t.n} />
-            <div className="bd">
-              <button className="x" type="button" aria-label={tr('common.close')} onClick={onClose} autoFocus>
-                ×
-              </button>
-              <span className="chip" style={{ alignSelf: 'start' }}>
-                {t.s}
-              </span>
-              <h3 className="h-m" id="mName">
-                {t.n}
-              </h3>
-              <p className="lead" style={{ fontSize: 17 }}>
-                {t.b}
-              </p>
-              <div className="chips">
-                {t.c.map((c) => (
-                  <span className="chip" key={c}>
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+    <div className="tchs">
+      {(L.admin || []).map((a, i) =>
+        !a ? (
+          <div className="tch-empty" key={`e${i}`} aria-hidden="true" />
+        ) : (
+          <div className="tch tch-static" key={a.slot}>
+            <Media slot={a.slot} hint={a.n} nolabel />
+            <span className="tch-cap">
+              <b>{a.n}</b>
+              <span>{a.r}</span>
+            </span>
+          </div>
+        ),
       )}
-    </AnimatePresence>
+    </div>
   )
-}
-
-export function useTeacherModal() {
-  const [idx, setIdx] = useState(null)
-  return { idx, open: setIdx, close: () => setIdx(null) }
 }

@@ -4,35 +4,34 @@ import Reveal from '../components/Reveal'
 import SplitText from '../components/SplitText'
 import { STAT_ICONS } from '../components/HeroBits'
 import { FeedbackForm } from '../components/Forms'
-import { SCHOOL } from '../config'
+import { SCHOOL, telHref } from '../config'
 import { scrollTo } from '../lib/lenis'
 import { useL } from '../i18n'
 
 const ICONS = ['⏱', '🔒', '✓']
-const tel = (p) => 'tel:' + p.replace(/[^\d+]/g, '')
 
 export default function Contact() {
   const { t, L } = useL()
   const C = L.contact
   const Q = L.ph.contact
   const [phoneB, addrB, tgB, igB] = C.boxes
-  const phones = [SCHOOL.phone, SCHOOL.phone2].filter(Boolean)
+  const phones = SCHOOL.phones || []
   const address = SCHOOL.address || addrB[1]
 
   /* Birinchi ekrandagi tezkor tugmalar */
   const quick = (
     <div className="ph2-panel ph2-quick">
-      <a className="ph2-q" href={phones[0] ? tel(phones[0]) : '#manzil'}>
+      <div className="ph2-q">
         <span className="hs-ic">{STAT_ICONS.phone}</span>
         <span>
           <small>{Q.call}</small>
           {phones.map((p) => (
-            <b key={p} dir="ltr">
-              {p}
-            </b>
+            <a key={p} className="ph2-tel" href={telHref(p)} dir="ltr">
+              <b>{p}</b>
+            </a>
           ))}
         </span>
-      </a>
+      </div>
       <a
         className="ph2-q"
         href={SCHOOL.telegram ? `https://t.me/${SCHOOL.telegram}` : '#manzil'}
@@ -60,7 +59,7 @@ export default function Contact() {
       label: phoneB[0],
       values: phones.length ? phones : [phoneB[1]],
       sub: phoneB[2],
-      href: phones[0] && tel(phones[0]),
+      tel: phones.length > 0, // har bir raqam alohida qo'ng'iroq havolasi
       ltr: true,
     },
     { label: addrB[0], values: [address], sub: addrB[2], href: SCHOOL.mapLink },
@@ -107,11 +106,17 @@ export default function Contact() {
                     : {})}
                 >
                   <small>{b.label}</small>
-                  {b.values.map((v) => (
-                    <b key={v} dir={b.ltr ? 'ltr' : undefined}>
-                      {v}
-                    </b>
-                  ))}
+                  {b.values.map((v) =>
+                    b.tel ? (
+                      <a key={v} className="cbox-tel" href={telHref(v)} dir="ltr">
+                        <b>{v}</b>
+                      </a>
+                    ) : (
+                      <b key={v} dir={b.ltr ? 'ltr' : undefined}>
+                        {v}
+                      </b>
+                    ),
+                  )}
                   <span className="muted">{b.sub}</span>
                 </Tag>
               )

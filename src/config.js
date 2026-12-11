@@ -5,8 +5,7 @@
 export const SCHOOL = {
   name: 'Noor School',
   domain: 'https://noorschool.uz', // domen olingach to'g'rilang
-  phone: '+998 50 799 66 03',
-  phone2: '',
+  phones: ['+998 93 151 06 04', '+998 93 191 55 03'], // bir nechta raqam bo'lishi mumkin
   telegram: 'noor_school_edu', // t.me/noor_school_edu
   instagram: 'noor_school_edu', // https://instagram.com/noor_school_edu
   email: '', // masalan: 'info@noorschool.uz'
@@ -19,6 +18,9 @@ export const SCHOOL = {
 /* Formalar qayerga yuborilsin.
    Bo'sh bo'lsa — namuna rejimi (hech qayerga yuborilmaydi).
    Masalan Formspree (formspree.io) yoki o'z serveringiz manzili: 'https://formspree.io/f/xxxxxx' */
+/** Telefon raqamidan qo'ng'iroq havolasi: '+998 93 …' → 'tel:+99893…' */
+export const telHref = (p) => 'tel:' + p.replace(/[^\d+]/g, '')
+
 export const FORM_ENDPOINT = ''
 
 /* "Rasm joylash rejimi" tugmasi faqat administrator uchun.

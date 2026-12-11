@@ -33,7 +33,7 @@ export default function Statement() {
           ))}
         </p>
         <div className="sig">
-          <Media slot="director" hint="Direktor surati — Karimova Feruza" />
+          <Media slot="director" hint="Direktor surati — Guli Bahtiyorova" />
           <div>
             <b>{t('statement.name')}</b>
             <br />

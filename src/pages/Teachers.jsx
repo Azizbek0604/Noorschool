@@ -1,17 +1,25 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero'
 import SplitText from '../components/SplitText'
-import { TeacherGrid, TeacherModal, useTeacherModal } from '../components/Teachers'
-import { TEACH_F, FILT } from '../data/content'
+import { TeacherGrid } from '../components/Teachers'
+import Reveal from '../components/Reveal'
+import Pagination from '../components/Pagination'
+import { useSearchParams } from 'react-router-dom'
+import { scrollTo } from '../lib/lenis'
+import { TEACHERS_PER_PAGE } from '../data/content'
 import { useL } from '../i18n'
 
 export default function Teachers() {
   const { t, L } = useL()
   const T = L.teachers
-  const [f, setF] = useState('all')
-  const tm = useTeacherModal()
-  const ids = TEACH_F.map((k, i) => (f === 'all' || k === f ? i : -1)).filter((i) => i >= 0)
+  const [params, setParams] = useSearchParams()
+  const pages = Math.max(1, Math.ceil(L.teach.length / TEACHERS_PER_PAGE))
+  const page = Math.min(pages, Math.max(1, Number(params.get('sahifa')) || 1))
+  const start = (page - 1) * TEACHERS_PER_PAGE
+  const ids = L.teach.slice(start, start + TEACHERS_PER_PAGE).map((_, k) => start + k)
+  const goPage = (p) => {
+    setParams(p === 1 ? {} : { sahifa: String(p) }, { replace: true })
+    scrollTo('#jamoa')
+  }
   return (
     <>
       <PageHero
@@ -24,25 +32,12 @@ export default function Teachers() {
       />
       <section id="jamoa">
         <div className="w">
-          <div className="filters" role="group" aria-label={T.filterAria}>
-            {FILT.map((k) => (
-              <button key={k} type="button" aria-pressed={f === k} onClick={() => setF(k)}>
-                {f === k && (
-                  <motion.span
-                    layoutId="fpill"
-                    className="fpill"
-                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                  />
-                )}
-                {L.filt[k]}
-              </button>
-            ))}
-          </div>
-          <TeacherGrid ids={ids} onOpen={tm.open} />
-          <p className="fine">{T.note}</p>
+          <Reveal stagger={0.06} key={page}>
+            <TeacherGrid ids={ids} />
+          </Reveal>
+          <Pagination page={page} pages={pages} onChange={goPage} />
         </div>
       </section>
-      <TeacherModal index={tm.idx} onClose={tm.close} />
       <section className="dark">
         <div className="w split">
           <div>

@@ -1,23 +1,15 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import PageHero from '../components/PageHero'
 import Media from '../components/Media'
-import Lightbox from '../components/Lightbox'
 import Reveal from '../components/Reveal'
 import SplitText from '../components/SplitText'
 import { useL } from '../i18n'
-import { MOMENTS } from '../data/content'
 
 export default function Life() {
   const { t, L } = useL()
   const F = L.life
   const [day, setDay] = useState(0)
-  const [shot, setShot] = useState(null)
-  const closeShot = useCallback(() => setShot(null), [])
-  const stepShot = useCallback(
-    (d) => setShot((o) => (o == null ? o : (o + d + MOMENTS.length) % MOMENTS.length)),
-    [],
-  )
   return (
     <>
       <PageHero
@@ -33,36 +25,14 @@ export default function Life() {
           <div className="kicker">{F.clubsK}</div>
           <SplitText className="h-l" style={{ marginBottom: 48 }} text={F.clubsT} />
           <Reveal className="clubs" stagger={0.05}>
-            {F.clubs.map(([tt, g], i) => (
+            {F.clubs.map(([tt, g, slot], i) => (
               <div className="club" data-rv key={i}>
-                <Media slot={`c${i + 1}`} hint={tt} nolabel />
+                <Media slot={slot || `c${i + 1}`} hint={tt} nolabel />
                 <div className="t">
                   <b>{tt}</b>
                   <small>{g}</small>
                 </div>
               </div>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-      <section id="lavhalar" style={{ paddingTop: 0 }}>
-        <div className="w">
-          <div className="kicker">{F.momentsK}</div>
-          <SplitText className="h-l" style={{ marginBottom: 48 }} text={F.momentsT} />
-          <Reveal className="moments" stagger={0.06}>
-            {MOMENTS.map((m, i) => (
-              <button
-                type="button"
-                className="moment"
-                data-rv
-                key={m.slot}
-                style={{ gridArea: m.area }}
-                onClick={() => setShot(i)}
-                aria-label={F.moments[i]}
-              >
-                <Media slot={m.slot} hint={F.moments[i]} nolabel />
-                <span className="moment-cap">{F.moments[i]}</span>
-              </button>
             ))}
           </Reveal>
         </div>
@@ -144,12 +114,6 @@ export default function Life() {
           </AnimatePresence>
         </div>
       </section>
-      <Lightbox
-        slot={shot != null ? MOMENTS[shot].slot : null}
-        hint={shot != null ? F.moments[shot] : ''}
-        onClose={closeShot}
-        onStep={stepShot}
-      />
     </>
   )
 }

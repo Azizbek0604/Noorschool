@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../sections/Hero'
 import Statement from '../sections/Statement'
@@ -11,15 +12,17 @@ import Reveal from '../components/Reveal'
 import SplitText from '../components/SplitText'
 import CountUp from '../components/CountUp'
 import Faq from '../components/Faq'
-import NewsCard from '../components/NewsCard'
+import NewsCard, { toNewsItems } from '../components/NewsCard'
+import NewsReader from '../components/NewsReader'
 import { Icon } from '../components/Icons'
-import { TeacherGrid, TeacherModal, useTeacherModal } from '../components/Teachers'
+import { AdminGrid } from '../components/Teachers'
 import { REASON_ICONS, STATS } from '../data/content'
 import { useL } from '../i18n'
 
 export default function Home() {
   const { t, L } = useL()
-  const tm = useTeacherModal()
+  const [news, setNews] = useState(null)
+  const closeNews = useCallback(() => setNews(null), [])
   const F = L.facilities
   return (
     <>
@@ -48,7 +51,7 @@ export default function Home() {
       <section>
         <div className="w">
           <div className="kicker">{t('stats.kicker')}</div>
-          <Reveal className="stats">
+          <Reveal className="stats stats-3">
             {STATS.map((s, i) => (
               <div className="stat" data-rv key={i}>
                 <CountUp to={s.to} dec={s.dec} suffix={s.suffix} />
@@ -56,7 +59,6 @@ export default function Home() {
               </div>
             ))}
           </Reveal>
-          <p className="fine">{t('stats.note')}</p>
         </div>
       </section>
 
@@ -92,24 +94,6 @@ export default function Home() {
               <b>24/7</b>
               <span>{F.b24}</span>
             </div>
-            <div className="bx c4 r2" data-rv>
-              <Media slot="b3" hint="Kompyuter xonasi" nolabel />
-              <div className="cap">
-                <b>{F.b3}</b>
-              </div>
-            </div>
-            <div className="bx c4 r2" data-rv>
-              <Media slot="b4" hint="Kutubxona" nolabel />
-              <div className="cap">
-                <b>{F.b4}</b>
-              </div>
-            </div>
-            <div className="bx c4 r2" data-rv>
-              <Media slot="b5" hint="Oshxona yoki sport zali" nolabel />
-              <div className="cap">
-                <b>{F.b5}</b>
-              </div>
-            </div>
           </Reveal>
         </div>
       </section>
@@ -125,10 +109,9 @@ export default function Home() {
               {t('teachersHome.btn')}
             </Btn>
           </div>
-          <TeacherGrid ids={[0, 1, 2, 3]} onOpen={tm.open} />
+          <AdminGrid />
         </div>
       </section>
-      <TeacherModal index={tm.idx} onClose={tm.close} />
 
       <Quotes />
 
@@ -143,13 +126,16 @@ export default function Home() {
               {t('newsHome.btn')}
             </Btn>
           </div>
-          <Reveal className="news">
-            {L.news.slice(0, 3).map((n, i) => (
-              <NewsCard key={i} n={n} i={i} />
-            ))}
+          <Reveal className="blog-grid">
+            {toNewsItems(L.news, L.newsPage.tags)
+              .slice(0, 3)
+              .map((n) => (
+                <NewsCard key={n.i} n={n} readLabel={L.newsPage.read} onOpen={setNews} />
+              ))}
           </Reveal>
         </div>
       </section>
+      <NewsReader item={news} onClose={closeNews} />
 
       <section style={{ paddingTop: 0 }}>
         <div className="w faq">

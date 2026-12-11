@@ -1,28 +1,5 @@
 /* Tilga bog'liq bo'lmagan ma'lumotlar: yo'llar, rasm joylari, raqamlar.
    Barcha matnlar src/i18n/locales/*.js fayllarida. */
-export const NAV = [
-  ['/haqida', 'about'],
-  ['/talim', 'edu'],
-  ['/ustozlar', 'teachers'],
-  ['/hayot', 'life'],
-  ['/natijalar', 'results'],
-  ['/galereya', 'gallery'],
-  ['/yangiliklar', 'news'],
-  ['/aloqa', 'contact'],
-]
-export const PAGE_KEY = {
-  '/': null,
-  '/haqida': 'about',
-  '/talim': 'edu',
-  '/ustozlar': 'teachers',
-  '/hayot': 'life',
-  '/natijalar': 'results',
-  '/qabul': 'admission',
-  '/galereya': 'gallery',
-  '/yangiliklar': 'news',
-  '/aloqa': 'contact',
-}
-
 export const REASON_ICONS = ['people', 'chart', 'teacher', 'globe', 'arabic', 'cap', 'screen', 'heart']
 
 export const PROGRAM_SLOTS = [
@@ -34,7 +11,10 @@ export const PROGRAM_SLOTS = [
   ['prog-arts', 'Sport yoki san’at'],
 ]
 
-export const STATS = [{ to: 94, suffix: '%' }, { to: 7.0, dec: 1 }, { to: 47 }, { to: 16 }]
+/* Ustozlar sahifasida bir sahifadagi kartalar soni */
+export const TEACHERS_PER_PAGE = 8
+
+export const STATS = [{ to: 7.0, dec: 1 }, { to: 47 }, { to: 16 }]
 
 /* pos — rasmning qaysi qismi tik kartada ko'rinsin (object-position) */
 export const DAY = [
@@ -45,10 +25,6 @@ export const DAY = [
   { time: '15:00', slot: 'd5', hint: 'Tamaddi va to‘garaklar', pos: '22% 50%' },
   { time: '16:30', slot: 'd6', hint: 'Ota-onalar farzandlarini olib ketmoqda', pos: '82% 50%' },
 ]
-
-/* ustoz -> fan filtri kaliti (tartib locales/*.teach bilan bir xil) */
-export const TEACH_F = ['mat', 'eng', 'sci', 'sci', 'eng', 'it', 'pri', 'uz']
-export const FILT = ['all', 'mat', 'eng', 'sci', 'it', 'pri', 'uz']
 
 export const GALLERY_AR = [
   '9/16',
@@ -69,15 +45,4 @@ export const GALLERY_AR = [
 export const DOCS = [
   { key: 'docPlan', file: '/docs/noor-school-oquv-reja-2026-2027.pdf', size: '962 KB' },
   { key: 'docLicense', file: '/docs/noor-school-litsenziya.pdf', size: '811 KB' },
-]
-
-/* Maktab hayoti: "Maktabimizdan lavhalar" — haqiqiy rasmlar (src/images/g12…g17)
-   area — CSS grid joyi (global.css → .moments) */
-export const MOMENTS = [
-  { slot: 'g18', area: 'a' },
-  { slot: 'g12', area: 'b' },
-  { slot: 'life-eng', area: 'c', pos: '50% 50%' },
-  { slot: 'g14', area: 'd' },
-  { slot: 'g13', area: 'e' },
-  { slot: 'g15', area: 'f' },
 ]

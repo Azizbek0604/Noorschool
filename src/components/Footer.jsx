@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { useL } from '../i18n'
-import { SCHOOL } from '../config'
+import { SCHOOL, telHref } from '../config'
 
 export default function Footer() {
   const { t } = useL()
@@ -53,12 +53,12 @@ export default function Footer() {
                 Instagram
               </a>
             )}
-            {SCHOOL.phone && (
-              <a href={'tel:' + SCHOOL.phone.replace(/[^\d+]/g, '')} dir="ltr">
-                {SCHOOL.phone}
+            {SCHOOL.phones.map((p) => (
+              <a key={p} href={telHref(p)} dir="ltr">
+                {p}
               </a>
-            )}
-            {!SCHOOL.phone && !SCHOOL.telegram && <span>{t('footer.note')}</span>}
+            ))}
+            {!SCHOOL.phones.length && !SCHOOL.telegram && <span>{t('footer.note')}</span>}
           </span>
         </div>
       </div>

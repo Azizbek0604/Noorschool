@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
+import { Suspense, useEffect, useLayoutEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Header from './components/Header'
@@ -6,23 +6,10 @@ import Footer from './components/Footer'
 import Logo from './components/Logo'
 import { EditBar, Toast, TelegramBtn } from './components/Chrome'
 import ErrorBoundary from './components/ErrorBoundary'
-import Home from './pages/Home'
-import { PAGE_KEY } from './data/content'
+import { ROUTES, NotFound, findRoute } from './routes'
 import { useL } from './i18n'
 import { startLenis, getLenis, scrollTo } from './lib/lenis'
 import { ScrollTrigger, RM } from './lib/gsap'
-
-/* Ichki sahifalar kerak bo'lganda yuklanadi — birinchi ochilish tezroq */
-const About = lazy(() => import('./pages/About'))
-const Education = lazy(() => import('./pages/Education'))
-const Teachers = lazy(() => import('./pages/Teachers'))
-const Life = lazy(() => import('./pages/Life'))
-const Results = lazy(() => import('./pages/Results'))
-const Admissions = lazy(() => import('./pages/Admissions'))
-const Gallery = lazy(() => import('./pages/Gallery'))
-const News = lazy(() => import('./pages/News'))
-const Contact = lazy(() => import('./pages/Contact'))
-const NotFound = lazy(() => import('./pages/NotFound'))
 
 const EASE = [0.76, 0, 0.24, 1]
 
@@ -30,19 +17,20 @@ const EASE = [0.76, 0, 0.24, 1]
 function Page({ children }) {
   const { pathname, hash } = useLocation()
   const { t, lang } = useL()
-  const notFound = !(pathname in PAGE_KEY)
+  const route = findRoute(pathname)
+  const notFound = !route
   useLayoutEffect(() => {
     getLenis()?.scrollTo(0, { immediate: true })
     window.scrollTo(0, 0)
   }, [pathname])
   useEffect(() => {
-    const key = PAGE_KEY[pathname]
+    const key = route?.key
     document.title = notFound
       ? `${t('notFound.title')} — ${t('meta.site')}`
       : key
         ? `${t(`nav.${key}`)} — ${t('meta.site')}`
         : t('meta.title')
-  }, [pathname, lang, notFound, t])
+  }, [route, lang, notFound, t])
   useEffect(() => {
     const t = setTimeout(
       () => {
@@ -105,16 +93,9 @@ export default function App() {
             >
               <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--forest)' }} />}>
                 <Routes location={location}>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/haqida" element={<About />} />
-                  <Route path="/talim" element={<Education />} />
-                  <Route path="/ustozlar" element={<Teachers />} />
-                  <Route path="/hayot" element={<Life />} />
-                  <Route path="/natijalar" element={<Results />} />
-                  <Route path="/qabul" element={<Admissions />} />
-                  <Route path="/galereya" element={<Gallery />} />
-                  <Route path="/yangiliklar" element={<News />} />
-                  <Route path="/aloqa" element={<Contact />} />
+                  {ROUTES.map(({ path, element: Page }) => (
+                    <Route key={path} path={path} element={<Page />} />
+                  ))}
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

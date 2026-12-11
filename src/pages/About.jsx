@@ -54,7 +54,7 @@ export default function About() {
       <section>
         <div className="w split top">
           <div className="rmedia ar45">
-            <Media slot="h-director" hint="Direktor portreti — Karimova Feruza" style={{ height: '100%' }} />
+            <Media slot="h-director" hint="Direktor portreti — Guli Bahtiyorova" style={{ height: '100%' }} />
           </div>
           <Reveal>
             <div data-rv className="kicker">
